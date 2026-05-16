@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ topic }} — 调研报告（MVP）</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.55; max-width: 880px; margin: 2rem auto; padding: 0 1rem; }
+    header { border-bottom: 1px solid #ccc; margin-bottom: 1.5rem; padding-bottom: 1rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.35rem; }
+    .meta { color: #666; font-size: 0.95rem; }
+    .queries { font-size: 0.95rem; margin-top: 0.5rem; }
+    .summary { background: rgba(120,120,120,0.08); padding: 1rem 1.1rem; border-radius: 8px; }
+    section { margin-top: 2rem; }
+    article { border: 1px solid rgba(120,120,120,0.25); border-radius: 10px; padding: 1rem 1.1rem; margin: 1rem 0; }
+    h2 { font-size: 1.15rem; margin: 0 0 0.5rem; }
+    .snippet { margin: 0.35rem 0 0.75rem; }
+    a { word-break: break-all; }
+    footer { margin-top: 2.5rem; font-size: 0.9rem; color: #666; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>{{ topic }}</h1>
+    <div class="meta">自动生成 · HTML 报告（MVP） · UTC {{ generated_at.strftime('%Y-%m-%d %H:%M:%S') }}</div>
+    {% if queries_used %}
+    <div class="queries"><strong>检索查询：</strong>{{ queries_used | join('；') }}</div>
+    {% endif %}
+  </header>
+
+  <section>
+    <h2>摘要</h2>
+    <div class="summary">{{ summary }}</div>
+  </section>
+
+  <section>
+    <h2>资料条目</h2>
+    {% for hit in findings %}
+    <article>
+      <h2>{{ loop.index }}. {{ hit.title or hit.url }}</h2>
+      {% if hit.snippet %}
+      <p class="snippet">{{ hit.snippet }}</p>
+      {% endif %}
+      <p><a href="{{ hit.url }}" rel="noreferrer noopener">{{ hit.url }}</a></p>
+    </article>
+    {% else %}
+    <p>暂无条目。</p>
+    {% endfor %}
+  </section>
+
+  <footer>
+    本报告由公开网页检索结果自动汇总，不构成任何专业意见；导出 Word 前请核对事实与引用。
+  </footer>
+</body>
+</html>
