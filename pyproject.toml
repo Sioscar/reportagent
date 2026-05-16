@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reportagent"
+version = "0.1.0"
+description = "MVP: brief -> web research -> HTML report, optional Word export"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "jinja2>=3.1",
+  "ddgs>=9.0",
+  "python-docx>=1.1",
+]
+
+[project.scripts]
+reportagent = "reportagent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+reportagent = ["templates/*.j2"]
